@@ -68,13 +68,24 @@ public class OutputComparator {
 		if (node1 == node2) {
 			return true;
 		}
-		if (node1.getNodeType() != node2.getNodeType()
-		    || !areEqual(node1.getNodeName(), node2.getNodeName())
-		    || !areEqual(node1.getLocalName(), node2.getLocalName())
-		    || !areEqual(node1.getNamespaceURI(), node2.getNamespaceURI())
-		    || !ignoreDifferingNsPrefixes && !areEqual(node1.getPrefix(), node2.getPrefix())
-		    || !areEqual(node1.getNodeValue(), node2.getNodeValue())) {
+		if (node1.getNodeType() != node2.getNodeType()) {
 			return false;
+		}
+		switch (node1.getNodeType()) {
+		case Node.ELEMENT_NODE:
+			if (!areEqual(node1.getLocalName(), node2.getLocalName())
+			    || !areEqual(node1.getNamespaceURI(), node2.getNamespaceURI())
+			    || !ignoreDifferingNsPrefixes && !areEqual(node1.getPrefix(), node2.getPrefix())) {
+				return false;
+			}
+			break;
+		case Node.TEXT_NODE:
+			if (!areEqual(node1.getNodeValue(), node2.getNodeValue())) {
+				return false;
+			}
+			break;
+		default:
+			throw new UnsupportedOperationException("Unhandled node type: " + node1.getNodeType()); // TODO?
 		}
 		if (node1.hasAttributes()) {
 			if (!node2.hasAttributes()) {
