@@ -80,10 +80,7 @@ public class OutputComparator {
 			}
 			break;
 		case Node.TEXT_NODE:
-			if (!areEqual(node1.getNodeValue(), node2.getNodeValue())) {
-				return false;
-			}
-			break;
+			return areEqual(node1.getNodeValue(), node2.getNodeValue());
 		default:
 			throw new UnsupportedOperationException("Unhandled node type: " + node1.getNodeType()); // TODO?
 		}
