@@ -106,35 +106,27 @@ public class OutputComparator {
 				}
 			}
 		}
-		Node child1 = node1.getFirstChild();
-		if (ignoreWhitespaceNodes && child1 != null && child1.getNodeType() == Node.TEXT_NODE
-		    && child1.getNodeValue().isBlank()) {
-			child1 = child1.getNextSibling();
-		}
-		Node child2 = node2.getFirstChild();
-		if (ignoreWhitespaceNodes && child2 != null && child2.getNodeType() == Node.TEXT_NODE
-		    && child2.getNodeValue().isBlank()) {
-			child2 = child2.getNextSibling();
-		}
+		Node child1 = skipNodeIfWhitespace(node1.getFirstChild());
+		Node child2 = skipNodeIfWhitespace(node2.getFirstChild());
 		while (child1 != null && child2 != null) {
 			if (!areEqual(child1, child2)) {
 				return false;
 			}
-			child1 = child1.getNextSibling();
-			if (ignoreWhitespaceNodes && child1 != null && child1.getNodeType() == Node.TEXT_NODE
-			    && child1.getNodeValue().isBlank()) {
-				child1 = child1.getNextSibling();
-			}
-			child2 = child2.getNextSibling();
-			if (ignoreWhitespaceNodes && child2 != null && child2.getNodeType() == Node.TEXT_NODE
-			    && child2.getNodeValue().isBlank()) {
-				child2 = child2.getNextSibling();
-			}
+			child1 = skipNodeIfWhitespace(child1.getNextSibling());
+			child2 = skipNodeIfWhitespace(child2.getNextSibling());
 		}
 		return child1 == child2; /* Implicit "both null" / "both non-null" check */
 	}
 
 	private static boolean areEqual(String str1, String str2) {
 		return str1 == str2 || str1 != null && str1.equals(str2);
+	}
+
+	private Node skipNodeIfWhitespace(Node node) {
+		if (ignoreWhitespaceNodes && node != null && node.getNodeType() == Node.TEXT_NODE
+		    && node.getNodeValue().isBlank()) {
+			node = node.getNextSibling();
+		}
+		return node;
 	}
 }
