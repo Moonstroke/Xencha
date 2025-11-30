@@ -78,7 +78,7 @@
 						</head>
 						<body>
 							<h1>This is a test case that uses embedded input and output data</h1>
-							<p>This, incidentally, is the embedded input data.</p>
+							<p>This, incidentally, is the embedded output data.</p>
 						</body>
 					</html>
 				</x:inline>
