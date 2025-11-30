@@ -68,10 +68,11 @@ public class OutputComparator {
 		if (node1 == node2) {
 			return true;
 		}
-		if (node1.getNodeType() != node2.getNodeType()) {
+		short node1Type = node1.getNodeType();
+		if (node1Type != node2.getNodeType()) {
 			return false;
 		}
-		switch (node1.getNodeType()) {
+		switch (node1Type) {
 		case Node.ELEMENT_NODE:
 			if (!areEqual(node1.getLocalName(), node2.getLocalName())
 			    || !areEqual(node1.getNamespaceURI(), node2.getNamespaceURI())
@@ -82,7 +83,7 @@ public class OutputComparator {
 		case Node.TEXT_NODE:
 			return areEqual(node1.getNodeValue(), node2.getNodeValue());
 		default:
-			throw new UnsupportedOperationException("Unhandled node type: " + node1.getNodeType()); // TODO?
+			throw new UnsupportedOperationException("Unhandled node type: " + node1Type); // TODO?
 		}
 		if (node1.hasAttributes()) {
 			if (!node2.hasAttributes()) {
