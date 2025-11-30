@@ -18,6 +18,7 @@ public class OutputComparator {
 
 	private final boolean ignoreWhitespaceNodes;
 	private final boolean ignoreDifferingNsPrefixes;
+	private final boolean ignoreNsDeclarations;
 
 
 	/**
@@ -25,10 +26,12 @@ public class OutputComparator {
 	 *
 	 * @param ignoreWhitespaceNodes     Whether to skip whitespace-only text nodes
 	 * @param ignoreDifferingNsPrefixes Whether to ignore differences in prefixes for a same namespace
+	 * @param ignoreNsDeclarations      Whether to ignore differing namespace declarations
 	 */
-	public OutputComparator(boolean ignoreWhitespaceNodes, boolean ignoreDifferingNsPrefixes) {
+	public OutputComparator(boolean ignoreWhitespaceNodes, boolean ignoreDifferingNsPrefixes, boolean ignoreNsDeclarations) {
 		this.ignoreWhitespaceNodes = ignoreWhitespaceNodes;
 		this.ignoreDifferingNsPrefixes = ignoreDifferingNsPrefixes;
+		this.ignoreNsDeclarations = ignoreNsDeclarations;
 	}
 
 	/**

@@ -41,7 +41,8 @@ import jakarta.xml.bind.Unmarshaller;
 public class TestSuiteRunner {
 
 	private final OutputComparator outputComparator = new OutputComparator(/* ignoreWhitespaceNodes: */ false,
-	                                                                       /* ignoreDifferingNsPrefixes: */ false);
+	                                                                       /* ignoreDifferingNsPrefixes: */ false,
+	                                                                       /* ignoreNsDeclarations: */ false);
 
 	/**
 	 * Run the test suite described inthe file of given path.
