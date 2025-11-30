@@ -106,14 +106,14 @@ public class OutputComparator {
 				}
 			}
 		}
-		Node child1 = skipNodeIfWhitespace(node1.getFirstChild());
-		Node child2 = skipNodeIfWhitespace(node2.getFirstChild());
+		Node child1 = skipWhitespaceNodes(node1.getFirstChild());
+		Node child2 = skipWhitespaceNodes(node2.getFirstChild());
 		while (child1 != null && child2 != null) {
 			if (!areEqual(child1, child2)) {
 				return false;
 			}
-			child1 = skipNodeIfWhitespace(child1.getNextSibling());
-			child2 = skipNodeIfWhitespace(child2.getNextSibling());
+			child1 = skipWhitespaceNodes(child1.getNextSibling());
+			child2 = skipWhitespaceNodes(child2.getNextSibling());
 		}
 		return child1 == child2; /* Implicit "both null" / "both non-null" check */
 	}
@@ -122,10 +122,13 @@ public class OutputComparator {
 		return str1 == str2 || str1 != null && str1.equals(str2);
 	}
 
-	private Node skipNodeIfWhitespace(Node node) {
-		if (ignoreWhitespaceNodes && node != null && node.getNodeType() == Node.TEXT_NODE
-		    && node.getNodeValue().isBlank()) {
-			node = node.getNextSibling();
+	private Node skipWhitespaceNodes(Node node) {
+		if (ignoreWhitespaceNodes) {
+			/* Normally, there shouldn't be more than one whitespace text node: they are merged when the DOM is parsed.
+			 * However, this may occur if the tree was purposely constructed (and not normalized) */
+			while (node != null && node.getNodeType() == Node.TEXT_NODE && node.getNodeValue().isBlank()) {
+				node = node.getNextSibling();
+			}
 		}
 		return node;
 	}
