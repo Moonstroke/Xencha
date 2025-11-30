@@ -107,13 +107,29 @@ public class OutputComparator {
 			}
 		}
 		Node child1 = node1.getFirstChild();
+		if (ignoreWhitespaceNodes && child1 != null && child1.getNodeType() == Node.TEXT_NODE
+		    && child1.getNodeValue().isBlank()) {
+			child1 = child1.getNextSibling();
+		}
 		Node child2 = node2.getFirstChild();
+		if (ignoreWhitespaceNodes && child2 != null && child2.getNodeType() == Node.TEXT_NODE
+		    && child2.getNodeValue().isBlank()) {
+			child2 = child2.getNextSibling();
+		}
 		while (child1 != null && child2 != null) {
 			if (!areEqual(child1, child2)) {
 				return false;
 			}
 			child1 = child1.getNextSibling();
+			if (ignoreWhitespaceNodes && child1 != null && child1.getNodeType() == Node.TEXT_NODE
+			    && child1.getNodeValue().isBlank()) {
+				child1 = child1.getNextSibling();
+			}
 			child2 = child2.getNextSibling();
+			if (ignoreWhitespaceNodes && child2 != null && child2.getNodeType() == Node.TEXT_NODE
+			    && child2.getNodeValue().isBlank()) {
+				child2 = child2.getNextSibling();
+			}
 		}
 		return child1 == child2; /* Implicit "both null" / "both non-null" check */
 	}
