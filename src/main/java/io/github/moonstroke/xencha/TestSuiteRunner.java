@@ -45,7 +45,7 @@ public class TestSuiteRunner {
 	                                                                       /* ignoreNsDeclarations: */ false);
 
 	/**
-	 * Run the test suite described inthe file of given path.
+	 * Run the test suite described in the file of given path.
 	 *
 	 * @param testSuitePath The path to the test suite descriptor
 	 *

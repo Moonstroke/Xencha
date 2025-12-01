@@ -29,7 +29,8 @@ public class OutputComparator {
 	 * @param ignoreDifferingNsPrefixes Whether to ignore differences in prefixes for a same namespace
 	 * @param ignoreNsDeclarations      Whether to ignore differing namespace declarations
 	 */
-	public OutputComparator(boolean ignoreWhitespaceNodes, boolean ignoreDifferingNsPrefixes, boolean ignoreNsDeclarations) {
+	public OutputComparator(boolean ignoreWhitespaceNodes, boolean ignoreDifferingNsPrefixes,
+	                        boolean ignoreNsDeclarations) {
 		this.ignoreWhitespaceNodes = ignoreWhitespaceNodes;
 		this.ignoreDifferingNsPrefixes = ignoreDifferingNsPrefixes;
 		this.ignoreNsDeclarations = ignoreNsDeclarations;
