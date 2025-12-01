@@ -8,6 +8,7 @@ import javax.xml.transform.dom.DOMResult;
 import javax.xml.transform.dom.DOMSource;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
@@ -77,16 +78,19 @@ public class OutputComparator {
 		}
 		switch (node1Type) {
 		case Node.ELEMENT_NODE:
-			if (!areEqual(node1.getLocalName(), node2.getLocalName())
-			    || !areEqual(node1.getNamespaceURI(), node2.getNamespaceURI())
-			    || !ignoreDifferingNsPrefixes && !areEqual(node1.getPrefix(), node2.getPrefix())) {
-				return false;
-			}
-			break;
+			return areEqual((Element) node1, (Element) node2);
 		case Node.TEXT_NODE:
 			return areEqual(node1.getNodeValue(), node2.getNodeValue());
 		default:
 			throw new UnsupportedOperationException("Unhandled node type: " + node1Type); // TODO?
+		}
+	}
+
+	private boolean areEqual(Element node1, Element node2) {
+		if (!areEqual(node1.getLocalName(), node2.getLocalName())
+		    || !areEqual(node1.getNamespaceURI(), node2.getNamespaceURI())
+		    || !ignoreDifferingNsPrefixes && !areEqual(node1.getPrefix(), node2.getPrefix())) {
+			return false;
 		}
 		if (node1.hasAttributes()) {
 			if (!node2.hasAttributes()) {
