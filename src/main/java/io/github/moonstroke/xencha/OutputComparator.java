@@ -101,6 +101,8 @@ public class OutputComparator {
 			if (!areEqual(attrs1, attrs2)) {
 				return false;
 			}
+		} else if (node2.hasAttributes()) {
+			return false;
 		}
 		Node child1 = skipWhitespaceNodes(node1.getFirstChild());
 		Node child2 = skipWhitespaceNodes(node2.getFirstChild());
