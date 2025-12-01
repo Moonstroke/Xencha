@@ -98,19 +98,8 @@ public class OutputComparator {
 			}
 			NamedNodeMap attrs1 = node1.getAttributes();
 			NamedNodeMap attrs2 = node2.getAttributes();
-			int attrsLength = attrs1.getLength();
-			if (attrs2.getLength() != attrsLength) {
+			if (!areEqual(attrs1, attrs2)) {
 				return false;
-			}
-			for (int i = 0; i < attrsLength; ++i) {
-				Node ithAttr1 = attrs1.item(i);
-				Node ithAttr2 = attrs2.item(i);
-				if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())
-				    || !areEqual(ithAttr1.getNamespaceURI(), ithAttr2.getNamespaceURI())
-				    || !ignoreDifferingNsPrefixes && !areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix())
-				    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
-					return false;
-				}
 			}
 		}
 		Node child1 = skipWhitespaceNodes(node1.getFirstChild());
@@ -127,6 +116,24 @@ public class OutputComparator {
 
 	private static boolean areEqual(String str1, String str2) {
 		return str1 == str2 || str1 != null && str1.equals(str2);
+	}
+
+	private boolean areEqual(NamedNodeMap attrs1, NamedNodeMap attrs2) {
+		int attrs1Length = attrs1.getLength();
+		if (attrs2.getLength() != attrs1Length) {
+			return false;
+		}
+		for (int i = 0; i < attrs1Length; ++i) {
+			Node ithAttr1 = attrs1.item(i);
+			Node ithAttr2 = attrs2.item(i);
+			if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())
+			    || !areEqual(ithAttr1.getNamespaceURI(), ithAttr2.getNamespaceURI())
+			    || !ignoreDifferingNsPrefixes && !areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix())
+			    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private Node skipWhitespaceNodes(Node node) {
