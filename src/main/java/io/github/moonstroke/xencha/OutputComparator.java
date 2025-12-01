@@ -122,17 +122,45 @@ public class OutputComparator {
 
 	private boolean areEqual(NamedNodeMap attrs1, NamedNodeMap attrs2) {
 		int attrs1Length = attrs1.getLength();
-		if (attrs2.getLength() != attrs1Length) {
-			return false;
-		}
-		for (int i = 0; i < attrs1Length; ++i) {
-			Node ithAttr1 = attrs1.item(i);
-			Node ithAttr2 = attrs2.item(i);
-			if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())
-			    || !areEqual(ithAttr1.getNamespaceURI(), ithAttr2.getNamespaceURI())
-			    || !ignoreDifferingNsPrefixes && !areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix())
-			    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
+		int attrs2Length = attrs2.getLength();
+		if (ignoreNsDeclarations) {
+			int i1 = 0;
+			int i2 = 0;
+			Node ithAttr1, ithAttr2;
+			do {
+				ithAttr1 = attrs1.item(i1);
+				while (ithAttr1 != null && areEqual(ithAttr1.getNamespaceURI(), "http://www.w3.org/2000/xmlns/")) {
+					ithAttr1 = attrs1.item(++i1);
+				}
+				ithAttr2 = attrs2.item(i2);
+				while (ithAttr2 != null && areEqual(ithAttr2.getNamespaceURI(), "http://www.w3.org/2000/xmlns/")) {
+					ithAttr2 = attrs1.item(++i2);
+				}
+				if (ithAttr1 == null && ithAttr2 == null) {
+					break;
+				}
+				if (ithAttr1 == null || ithAttr2 == null || !areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())
+				    || !areEqual(ithAttr1.getNamespaceURI(), ithAttr2.getNamespaceURI())
+				    || !ignoreDifferingNsPrefixes && !areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix())
+				    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
+					return false;
+				}
+				++i1;
+				++i2;
+			} while (i1 < attrs1Length && i2 < attrs2Length);
+		} else {
+			if (attrs2Length != attrs1Length) {
 				return false;
+			}
+			for (int i = 0; i < attrs1Length; ++i) {
+				Node ithAttr1 = attrs1.item(i);
+				Node ithAttr2 = attrs2.item(i);
+				if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())
+				    || !areEqual(ithAttr1.getNamespaceURI(), ithAttr2.getNamespaceURI())
+				    || !ignoreDifferingNsPrefixes && !areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix())
+				    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
+					return false;
+				}
 			}
 		}
 		return true;
