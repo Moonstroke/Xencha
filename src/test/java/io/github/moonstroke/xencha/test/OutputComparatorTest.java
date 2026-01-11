@@ -37,8 +37,7 @@ class OutputComparatorTest {
 	                                                     boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("mini_differentNsPrefix_extraNsDecl")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("mini_differentNsPrefix_extraNsDecl")));
 	}
 
 	@ParameterizedTest
@@ -56,8 +55,7 @@ class OutputComparatorTest {
 	                    boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("original")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("original")));
 	}
 
 	@ParameterizedTest
@@ -75,8 +73,7 @@ class OutputComparatorTest {
 	               boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("mini")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("mini")));
 	}
 
 	@ParameterizedTest
@@ -94,8 +91,7 @@ class OutputComparatorTest {
 	                            boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("differentNsPrefix")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("differentNsPrefix")));
 	}
 
 	@ParameterizedTest
@@ -110,11 +106,10 @@ class OutputComparatorTest {
 		"false, false, false, false"
 	})
 	void test_extraNsDecl(boolean expected, boolean ignoreWhitespaceNodes, boolean ignoreDifferingNsPrefixes,
-	                    boolean ignoreNsDeclarations) {
+	                      boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("extraNsDecl")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("extraNsDecl")));
 	}
 
 	@ParameterizedTest
@@ -132,8 +127,7 @@ class OutputComparatorTest {
 	                                 boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("mini_differentNsPrefix")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("mini_differentNsPrefix")));
 	}
 
 	@ParameterizedTest
@@ -151,8 +145,7 @@ class OutputComparatorTest {
 	                           boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("mini_extraNsDecl")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("mini_extraNsDecl")));
 	}
 
 	@ParameterizedTest
@@ -170,7 +163,6 @@ class OutputComparatorTest {
 	                                        boolean ignoreDifferingNsPrefixes, boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("differentNsPrefix")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("differentNsPrefix")));
 	}
 }
