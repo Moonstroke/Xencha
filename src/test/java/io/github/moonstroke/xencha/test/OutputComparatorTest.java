@@ -4,21 +4,28 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import javax.xml.transform.Result;
 import javax.xml.transform.Source;
+import javax.xml.transform.dom.DOMResult;
+import javax.xml.transform.dom.DOMSource;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.w3c.dom.Node;
 
 import io.github.moonstroke.xencha.OutputComparator;
 
 
 class OutputComparatorTest {
 
-	private static Source getSource() {
+	private static Node parseTestFile(String fileName) {
 		throw new UnsupportedOperationException("Not implemented"); // TODO
 	}
 
+	private static Source getSource() {
+		return new DOMSource(parseTestFile("original.xml"));
+	}
+
 	private static Result getResult(String testName) {
-		throw new UnsupportedOperationException("Not implemented"); // TODO
+		return new DOMResult(parseTestFile(testName + ".xml"));
 	}
 
 	@ParameterizedTest
