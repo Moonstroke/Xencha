@@ -40,4 +40,23 @@ class OutputComparatorTest {
 		assertEquals(expected, outCmp.areEqual(getSource(),
 		                                       getResult("mini_differentNsPrefix_extraNsDecl")));
 	}
+
+	@ParameterizedTest
+	@CsvSource({
+		"true, true, true, true",
+		"true, true, true, false",
+		"true, true, false, true",
+		"true, true, false, false",
+		"true, false, true, true",
+		"true, false, true, false",
+		"true, false, false, true",
+		"true, false, false, false"
+	})
+	void test_identical(boolean expected, boolean ignoreWhitespaceNodes, boolean ignoreDifferingNsPrefixes,
+	                    boolean ignoreNsDeclarations) {
+		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
+		                                               ignoreNsDeclarations);
+		assertEquals(expected, outCmp.areEqual(getSource(),
+		                                       getResult("original")));
+	}
 }
