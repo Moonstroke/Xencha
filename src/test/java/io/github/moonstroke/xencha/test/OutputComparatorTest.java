@@ -38,6 +38,6 @@ class OutputComparatorTest {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
 		assertEquals(expected, outCmp.areEqual(getSource(),
-		                                       getResult("prettyVsMini_differentNsPrefix_extraNsDecl")));
+		                                       getResult("mini_differentNsPrefix_extraNsDecl")));
 	}
 }

@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-FileCopyrightText: 2025 (c) Joachim MARIE <moonstroke+github@live.fr>
-     SPDX-License-Identifier: MIT -->
-<ns2:root xmlns:ns2="http://example.com/test-namespace"><ns2:childElement><ns2:text>This is a test XML file.</ns2:text></ns2:childElement></ns2:root>
