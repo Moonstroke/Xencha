@@ -1,7 +1,14 @@
 package io.github.moonstroke.xencha.test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
+import java.io.IOException;
+import java.io.InputStream;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.Result;
 import javax.xml.transform.Source;
 import javax.xml.transform.dom.DOMResult;
@@ -10,14 +17,33 @@ import javax.xml.transform.dom.DOMSource;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.w3c.dom.Node;
+import org.xml.sax.SAXException;
 
 import io.github.moonstroke.xencha.OutputComparator;
 
 
 class OutputComparatorTest {
 
+	private static final DocumentBuilder PARSER;
+
+	static {
+		try {
+			DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+			documentBuilderFactory.setNamespaceAware(true);
+			PARSER = documentBuilderFactory.newDocumentBuilder();
+		} catch (ParserConfigurationException e) {
+			throw new ExceptionInInitializerError(e);
+		}
+	}
+
+
 	private static Node parseTestFile(String fileName) {
-		throw new UnsupportedOperationException("Not implemented"); // TODO
+		try (InputStream inStr = OutputComparatorTest.class.getResourceAsStream(fileName)) {
+			return PARSER.parse(inStr);
+		} catch (IOException | SAXException e) {
+			fail(e);
+			return null; // Will never be reached
+		}
 	}
 
 	private static Source getSource() {
