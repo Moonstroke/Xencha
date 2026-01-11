@@ -13,7 +13,7 @@ import io.github.moonstroke.xencha.OutputComparator;
 
 class OutputComparatorTest {
 
-	private static Source getSource(String testName) {
+	private static Source getSource() {
 		throw new UnsupportedOperationException("Not implemented"); // TODO
 	}
 
@@ -37,7 +37,7 @@ class OutputComparatorTest {
 	                                                     boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource("prettyVsMini_differentNsPrefix_extraNsDecl"),
+		assertEquals(expected, outCmp.areEqual(getSource(),
 		                                       getResult("prettyVsMini_differentNsPrefix_extraNsDecl")));
 	}
 }
