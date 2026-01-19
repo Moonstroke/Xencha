@@ -94,7 +94,7 @@ public class OutputComparator {
 			return false;
 		}
 		if (node1.hasAttributes()) {
-			if (!node2.hasAttributes()) {
+			if (!node2.hasAttributes() && (!ignoreNsDeclarations || !onlyContainsXmlnsDecls(node1.getAttributes()))) {
 				return false;
 			}
 			NamedNodeMap attrs1 = node1.getAttributes();
@@ -102,7 +102,7 @@ public class OutputComparator {
 			if (!areEqual(attrs1, attrs2)) {
 				return false;
 			}
-		} else if (node2.hasAttributes()) {
+		} else if (node2.hasAttributes() && (!ignoreNsDeclarations || !onlyContainsXmlnsDecls(node2.getAttributes()))) {
 			return false;
 		}
 		Node child1 = skipWhitespaceNodes(node1.getFirstChild());
@@ -168,6 +168,15 @@ public class OutputComparator {
 				    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
 					return false;
 				}
+			}
+		}
+		return true;
+	}
+
+	private static boolean onlyContainsXmlnsDecls(NamedNodeMap attrs) {
+		for (int i = 0; i < attrs.getLength(); ++i) {
+			if (!areEqual(attrs.item(i).getNamespaceURI(), "http://www.w3.org/2000/xmlns/")) {
+				return false;
 			}
 		}
 		return true;
