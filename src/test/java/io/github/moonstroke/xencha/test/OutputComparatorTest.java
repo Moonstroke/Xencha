@@ -253,4 +253,35 @@ class OutputComparatorTest {
 				+ "</root>";
 		assertEquals(expected, outCmp.areEqual(getSourceFromString(xml1), getResultFromString(xml2)));
 	}
+
+	@ParameterizedTest
+	@CsvSource({
+		"true, true, true, true",
+		"false, true, true, false",
+		"true, true, false, true",
+		"false, true, false, false",
+		"true, false, true, true",
+		"false, false, true, false",
+		"true, false, false, true",
+		"false, false, false, false"
+	})
+	void test_noAttrs_vs_xmlnsDecls(boolean expected, boolean ignoreWhitespaceNodes,
+	                                boolean ignoreDifferingNsPrefixes, boolean ignoreNsDeclarations) {
+		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
+		                                               ignoreNsDeclarations);
+		String xml1 = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+				+ "<root>"
+				+ "<childElement>"
+				+ "<text>This is a test XML string.</text>"
+				+ "</childElement>"
+				+ "</root>";
+		String xml2 = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+				+ "<root xmlns:unused-namespace=\"http://example.com/unused-namespace\""
+				+ " xmlns:unused-namespace2=\"http://example.com/unused-namespace2\">"
+				+ "<childElement>"
+				+ "<text>This is a test XML string.</text>"
+				+ "</childElement>"
+				+ "</root>";
+		assertEquals(expected, outCmp.areEqual(getSourceFromString(xml1), getResultFromString(xml2)));
+	}
 }
