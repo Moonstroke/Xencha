@@ -196,6 +196,6 @@ class OutputComparatorTest {
 	                                        boolean ignoreDifferingNsPrefixes, boolean ignoreNsDeclarations) {
 		OutputComparator outCmp = new OutputComparator(ignoreWhitespaceNodes, ignoreDifferingNsPrefixes,
 		                                               ignoreNsDeclarations);
-		assertEquals(expected, outCmp.areEqual(getSource(), getResult("differentNsPrefix")));
+		assertEquals(expected, outCmp.areEqual(getSource(), getResult("differentNsPrefix_extraNsDecl")));
 	}
 }
