@@ -17,6 +17,9 @@ import org.w3c.dom.Node;
  */
 public class OutputComparator {
 
+	private static final String XMLNS_URI = "http://www.w3.org/2000/xmlns/";
+
+
 	private final boolean ignoreWhitespaceNodes;
 	private final boolean ignoreDifferingNsPrefixes;
 	private final boolean ignoreNsDeclarations;
@@ -130,11 +133,11 @@ public class OutputComparator {
 			Node ithAttr1, ithAttr2;
 			do {
 				ithAttr1 = attrs1.item(i1);
-				while (ithAttr1 != null && areEqual(ithAttr1.getNamespaceURI(), "http://www.w3.org/2000/xmlns/")) {
+				while (ithAttr1 != null && areEqual(ithAttr1.getNamespaceURI(), XMLNS_URI)) {
 					ithAttr1 = attrs1.item(++i1);
 				}
 				ithAttr2 = attrs2.item(i2);
-				while (ithAttr2 != null && areEqual(ithAttr2.getNamespaceURI(), "http://www.w3.org/2000/xmlns/")) {
+				while (ithAttr2 != null && areEqual(ithAttr2.getNamespaceURI(), XMLNS_URI)) {
 					ithAttr2 = attrs1.item(++i2);
 				}
 				if (ithAttr1 == null && ithAttr2 == null) {
@@ -162,7 +165,7 @@ public class OutputComparator {
 				}
 				if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())) {
 					/* Allow different prefix names for namespace declarations */
-					return ignoreDifferingNsPrefixes && areEqual(nsURI1, "http://www.w3.org/2000/xmlns/");
+					return ignoreDifferingNsPrefixes && areEqual(nsURI1, XMLNS_URI);
 				}
 				if (!(ignoreDifferingNsPrefixes || areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix()))
 				    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
@@ -175,7 +178,7 @@ public class OutputComparator {
 
 	private static boolean onlyContainsXmlnsDecls(NamedNodeMap attrs) {
 		for (int i = 0; i < attrs.getLength(); ++i) {
-			if (!areEqual(attrs.item(i).getNamespaceURI(), "http://www.w3.org/2000/xmlns/")) {
+			if (!areEqual(attrs.item(i).getNamespaceURI(), XMLNS_URI)) {
 				return false;
 			}
 		}
