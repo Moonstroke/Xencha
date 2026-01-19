@@ -156,9 +156,15 @@ public class OutputComparator {
 			for (int i = 0; i < attrs1Length; ++i) {
 				Node ithAttr1 = attrs1.item(i);
 				Node ithAttr2 = attrs2.item(i);
-				if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())
-				    || !areEqual(ithAttr1.getNamespaceURI(), ithAttr2.getNamespaceURI())
-				    || !ignoreDifferingNsPrefixes && !areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix())
+				String nsURI1 = ithAttr1.getNamespaceURI();
+				if (!areEqual(nsURI1, ithAttr2.getNamespaceURI())) {
+					return false;
+				}
+				if (!areEqual(ithAttr1.getLocalName(), ithAttr2.getLocalName())) {
+					/* Allow different prefix names for namespace declarations */
+					return ignoreDifferingNsPrefixes && areEqual(nsURI1, "http://www.w3.org/2000/xmlns/");
+				}
+				if (!(ignoreDifferingNsPrefixes || areEqual(ithAttr1.getPrefix(), ithAttr2.getPrefix()))
 				    || !areEqual(ithAttr1.getNodeValue(), ithAttr2.getNodeValue())) {
 					return false;
 				}
