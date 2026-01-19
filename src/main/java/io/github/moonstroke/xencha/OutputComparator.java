@@ -114,7 +114,7 @@ public class OutputComparator {
 			child1 = skipWhitespaceNodes(child1.getNextSibling());
 			child2 = skipWhitespaceNodes(child2.getNextSibling());
 		}
-		return child1 == child2; /* Implicit "both null" / "both non-null" check */
+		return (child1 == null) == (child2 == null);
 	}
 
 	private static boolean areEqual(String str1, String str2) {
