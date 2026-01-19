@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringReader;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.w3c.dom.Node;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 import io.github.moonstroke.xencha.OutputComparator;
@@ -47,12 +49,29 @@ class OutputComparatorTest {
 		}
 	}
 
+	private static Node parseString(String str) {
+		try {
+			return PARSER.parse(new InputSource(new StringReader(str)));
+		} catch (SAXException | IOException e) {
+			fail(e);
+			return null; // Never reached
+		}
+	}
+
 	private static Source getSource() {
 		return new DOMSource(parseTestFile("original.xml"));
 	}
 
+	private static Source getSourceFromString(String str) {
+		return new DOMSource(parseString(str));
+	}
+
 	private static Result getResult(String testName) {
 		return new DOMResult(parseTestFile(testName + ".xml"));
+	}
+
+	private static Result getResultFromString(String str) {
+		return new DOMResult(parseString(str));
 	}
 
 
